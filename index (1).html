@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeremy M. | Research & Data Analysis Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1419;
+    --paper: #f7f4ef;
+    --cream: #ede9e0;
+    --gold: #b8860b;
+    --gold-light: #d4a82a;
+    --slate: #3a4a5c;
+    --muted: #7a8694;
+    --border: rgba(15,20,25,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(247,244,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--slate);
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--ink); color: var(--paper) !important;
+    padding: 0.5rem 1.2rem; border-radius: 2px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--paper) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 5% 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; right: -5%;
+    width: 55%; height: 120%;
+    background: var(--cream);
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-text { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.1;
+    margin-bottom: 1.4rem;
+    color: var(--ink);
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--slate);
+    max-width: 440px; margin-bottom: 2.4rem;
+    font-weight: 300; line-height: 1.75;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--paper);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    text-decoration: none; font-weight: 500; font-size: 0.92rem;
+    letter-spacing: 0.04em; transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--ink); color: var(--ink);
+    padding: 0.85rem 2rem; border-radius: 2px;
+    text-decoration: none; font-weight: 500; font-size: 0.92rem;
+    letter-spacing: 0.04em; transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  .hero-visual { position: relative; z-index: 1; }
+  .hero-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: -6px; left: -6px; right: 6px; bottom: 6px;
+    border: 1px solid var(--gold); z-index: -1;
+  }
+  .card-label {
+    font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1.8rem;
+  }
+  .stat-row { display: flex; gap: 2rem; margin-bottom: 2rem; }
+  .stat { flex: 1; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; color: var(--gold); line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+  .badge-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge {
+    background: var(--cream); color: var(--slate);
+    padding: 0.35rem 0.85rem; font-size: 0.78rem; font-weight: 500;
+    border-radius: 1px; letter-spacing: 0.03em;
+  }
+  .badge.highlight { background: var(--ink); color: var(--paper); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5.5rem 5%; }
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    line-height: 1.2; margin-bottom: 1.2rem;
+  }
+  .section-intro {
+    color: var(--slate); max-width: 560px;
+    font-weight: 300; font-size: 1.02rem; line-height: 1.75;
+  }
+
+  /* ── ABOUT ── */
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 3.5rem;
+  }
+  .about-body { color: var(--slate); line-height: 1.9; font-weight: 300; }
+  .about-body p + p { margin-top: 1.2rem; }
+  .about-body strong { color: var(--ink); font-weight: 500; }
+  .edu-list { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+  .edu-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid var(--border);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .edu-item:hover { border-color: var(--gold); box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+  .edu-icon {
+    width: 36px; height: 36px; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .edu-degree { font-weight: 500; font-size: 0.95rem; }
+  .edu-school { color: var(--muted); font-size: 0.82rem; margin-top: 0.2rem; }
+
+  /* ── EXPERTISE ── */
+  .expertise { background: var(--cream); }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .tool-card {
+    background: white; padding: 1.8rem 2rem;
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .tool-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0);
+    transform-origin: left; transition: transform 0.3s;
+  }
+  .tool-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .tool-card:hover::after { transform: scaleX(1); }
+  .tool-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .tool-name { font-weight: 600; font-size: 1rem; margin-bottom: 0.4rem; }
+  .tool-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.6; font-weight: 300; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; margin-top: 3.5rem;
+  }
+  .service-card {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    background: white;
+    transition: all 0.25s;
+  }
+  .service-card:hover { border-color: var(--gold); box-shadow: 0 6px 24px rgba(0,0,0,0.07); }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; color: var(--cream); font-weight: 700;
+    line-height: 1; margin-bottom: 0.8rem;
+    transition: color 0.25s;
+  }
+  .service-card:hover .service-num { color: var(--gold); }
+  .service-title { font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+  .service-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.65; font-weight: 300; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--ink); color: var(--paper); }
+  .pricing .section-title { color: var(--paper); }
+  .pricing .section-intro { color: rgba(247,244,239,0.65); }
+  .pricing-card {
+    max-width: 460px; margin: 3.5rem auto 0;
+    border: 1px solid rgba(247,244,239,0.15);
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+  }
+  .pricing-card::before {
+    content: '';
+    position: absolute; inset: -1px;
+    background: linear-gradient(135deg, var(--gold) 0%, transparent 50%, var(--gold) 100%);
+    opacity: 0.25; pointer-events: none;
+  }
+  .price-amount {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; line-height: 1; color: var(--gold);
+  }
+  .price-unit { font-size: 0.9rem; color: rgba(247,244,239,0.5); margin-bottom: 2rem; }
+  .price-features { list-style: none; margin: 2rem 0; text-align: left; }
+  .price-features li {
+    padding: 0.7rem 0; border-bottom: 1px solid rgba(247,244,239,0.08);
+    font-size: 0.92rem; color: rgba(247,244,239,0.8);
+    display: flex; gap: 0.8rem; align-items: center; font-weight: 300;
+  }
+  .price-features li::before { content: '✦'; color: var(--gold); font-size: 0.65rem; flex-shrink: 0; }
+  .btn-gold {
+    background: var(--gold); color: white;
+    padding: 0.9rem 2.4rem; border-radius: 2px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    letter-spacing: 0.04em; display: inline-block; margin-top: 0.5rem;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start; margin-top: 3.5rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.2rem 1.5rem; background: white;
+    border: 1px solid var(--border);
+  }
+  .contact-item-icon {
+    width: 36px; height: 36px; background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--paper); flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .contact-item-value { font-weight: 500; margin-top: 0.15rem; }
+  .contact-item-value a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+  .contact-item-value a:hover { color: var(--gold); }
+
+  .contact-form {
+    background: white; padding: 2.5rem;
+    border: 1px solid var(--border);
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; margin-bottom: 1.8rem;
+  }
+  .form-group { margin-bottom: 1.4rem; }
+  .form-group label {
+    display: block; font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--slate); margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border); background: var(--paper);
+    font-family: 'DM Sans', sans-serif; font-size: 0.92rem;
+    color: var(--ink); outline: none; border-radius: 0;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .btn-submit {
+    width: 100%; background: var(--ink); color: var(--paper);
+    padding: 0.9rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+    font-weight: 500; letter-spacing: 0.05em;
+    transition: background 0.25s; margin-top: 0.5rem;
+  }
+  .btn-submit:hover { background: var(--gold); }
+  .form-note {
+    text-align: center; font-size: 0.78rem; color: var(--muted);
+    margin-top: 1rem; font-weight: 300;
+  }
+  .success-msg {
+    display: none; text-align: center; padding: 1.5rem;
+    background: #f0faf4; border: 1px solid #b8e0c8;
+    color: #1a6b3c; font-size: 0.92rem;
+  }
+
+  /* ── SCHEDULE ── */
+  .schedule-grid {
+    display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;
+  }
+  .day-badge {
+    padding: 0.4rem 0.8rem; font-size: 0.78rem;
+    background: white; border: 1px solid var(--border);
+    color: var(--slate); font-weight: 500;
+  }
+  .day-badge.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(247,244,239,0.5);
+    padding: 2rem 5%; text-align: center;
+    font-size: 0.82rem; font-weight: 300;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.22s; }
+  .delay-3 { animation-delay: 0.36s; }
+  .delay-4 { animation-delay: 0.5s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; gap: 2.5rem; }
+    .hero::before { display: none; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .stat-row { gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Jeremy M.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-eyebrow fade-up">PhD-Trained Research Tutor</span>
+    <h1 class="fade-up delay-1">Research & Data<br><em>Mastered</em> Together</h1>
+    <p class="hero-sub fade-up delay-2">Expert guidance in quantitative and qualitative research methods, statistical analysis, and academic writing — tailored for Master's and PhD students.</p>
+    <div class="hero-actions fade-up delay-3">
+      <a href="#contact" class="btn-primary">Book a Session</a>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-visual fade-up delay-4">
+    <div class="hero-card">
+      <p class="card-label">Credentials at a Glance</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">$50</div>
+          <div class="stat-label">Per Hour</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">PhD</div>
+          <div class="stat-label">Johns Hopkins</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">NIH</div>
+          <div class="stat-label">Funded Projects</div>
+        </div>
+      </div>
+      <div class="badge-list">
+        <span class="badge highlight">R & Python</span>
+        <span class="badge">SPSS</span>
+        <span class="badge">NVivo</span>
+        <span class="badge">Quantitative</span>
+        <span class="badge">Qualitative</span>
+        <span class="badge">Business Analytics</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">A Mentor Who's<br>Been Where You Are</h2>
+  <div class="about-inner">
+    <div class="about-body">
+      <p>Hello and welcome! I am a <strong>PhD-trained researcher</strong> with a strong passion for supporting students through academic and research challenges.</p>
+      <p>I earned my <strong>BSN from Duke University</strong> (summa cum laude) and my <strong>PhD from Johns Hopkins University</strong>, where my work focused on evidence-based practice, rigorous research design, and advanced data analysis.</p>
+      <p>I have experience as a researcher and mentor at leading institutions, including Johns Hopkins, and have <strong>collaborated on NIH-funded projects</strong>. My expertise spans a wide range of analytical tools and methodologies used in both academic and professional research settings.</p>
+      <p>Whether you're struggling with your thesis design, drowning in data, or unsure how to interpret your results — I'm here to guide you with clarity and confidence.</p>
+      <div style="margin-top:2rem;">
+        <p class="section-label" style="margin-bottom:0.8rem;">Availability</p>
+        <div class="schedule-grid">
+          <span class="day-badge active">Sun</span>
+          <span class="day-badge active">Mon</span>
+          <span class="day-badge active">Tue</span>
+          <span class="day-badge active">Wed</span>
+          <span class="day-badge active">Thu</span>
+          <span class="day-badge active">Fri</span>
+          <span class="day-badge active">Sat</span>
+        </div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-top:0.7rem;">9:00 AM – 7:00 PM · 12 hours notice for cancellations</p>
+      </div>
+    </div>
+    <div>
+      <p class="section-label">Education</p>
+      <ul class="edu-list">
+        <li class="edu-item">
+          <div class="edu-icon">🎓</div>
+          <div>
+            <div class="edu-degree">PhD in Research & Evidence-Based Practice</div>
+            <div class="edu-school">Johns Hopkins University</div>
+          </div>
+        </li>
+        <li class="edu-item">
+          <div class="edu-icon">📊</div>
+          <div>
+            <div class="edu-degree">MBA</div>
+            <div class="edu-school">Northeastern University</div>
+          </div>
+        </li>
+        <li class="edu-item">
+          <div class="edu-icon">🏥</div>
+          <div>
+            <div class="edu-degree">BSN — Summa Cum Laude</div>
+            <div class="edu-school">Duke University</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise" class="expertise">
+  <p class="section-label">Tools & Methods</p>
+  <h2 class="section-title">What We'll Work With</h2>
+  <p class="section-intro">Proficient in the full spectrum of research tools used in graduate-level academic and applied research.</p>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">🐍</div>
+      <div class="tool-name">Python</div>
+      <div class="tool-desc">Data manipulation, machine learning, statistical modeling, and research automation with pandas, NumPy, and scikit-learn.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📈</div>
+      <div class="tool-name">R</div>
+      <div class="tool-desc">Advanced statistical analysis, data visualization with ggplot2, regression modeling, and hypothesis testing.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">📉</div>
+      <div class="tool-name">SPSS</div>
+      <div class="tool-desc">Descriptive statistics, ANOVA, regression, factor analysis, and survey data processing for social science research.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🗂️</div>
+      <div class="tool-name">NVivo</div>
+      <div class="tool-desc">Qualitative data management, thematic coding, content analysis, and mixed-methods research support.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">💼</div>
+      <div class="tool-name">Business Analytics</div>
+      <div class="tool-desc">KPI dashboards, business intelligence, data-driven decision making, and performance metrics analysis.</div>
+    </div>
+    <div class="tool-card">
+      <div class="tool-icon">🔬</div>
+      <div class="tool-name">Research Design</div>
+      <div class="tool-desc">Quantitative and qualitative methodologies, mixed-methods frameworks, literature reviews, and study design.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label">What I Offer</p>
+  <h2 class="section-title">How I Can Help You</h2>
+  <p class="section-intro">Personalized support at every stage of your graduate research journey.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <div class="service-title">Research Design & Methodology</div>
+      <div class="service-desc">Develop a rigorous, defensible study design. Choose the right methods for your research questions and align your framework with academic standards.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <div class="service-title">Statistical Analysis</div>
+      <div class="service-desc">Hands-on help running and interpreting analyses in R, Python, or SPSS — from descriptive stats to multivariate modeling.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <div class="service-title">Qualitative Research</div>
+      <div class="service-desc">Thematic analysis, coding, and NVivo support for interviews, focus groups, and content analysis in social and health sciences.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">04</div>
+      <div class="service-title">Thesis & Dissertation Support</div>
+      <div class="service-desc">Chapter-by-chapter guidance on writing, structuring arguments, presenting findings, and preparing for defense.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">05</div>
+      <div class="service-title">Academic Writing & Review</div>
+      <div class="service-desc">Feedback on clarity, academic tone, APA formatting, literature reviews, and manuscript preparation for journals.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-num">06</div>
+      <div class="service-title">Business Analytics</div>
+      <div class="service-desc">Applied analytics for MBA and business students — data interpretation, dashboards, case studies, and strategy-driven insights.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing">
+  <p class="section-label" style="color:var(--gold);">Investment</p>
+  <h2 class="section-title">Simple, Transparent<br>Pricing</h2>
+  <p class="section-intro">No hidden fees. One flat hourly rate, every day of the week.</p>
+  <div class="pricing-card">
+    <div class="price-amount">$50</div>
+    <div class="price-unit">per hour · all sessions</div>
+    <ul class="price-features">
+      <li>One-on-one personalized tutoring</li>
+      <li>Available 7 days a week, 9 AM – 7 PM</li>
+      <li>R, Python, SPSS, NVivo & more</li>
+      <li>Quantitative & qualitative methods</li>
+      <li>Flexible session lengths</li>
+      <li>12-hour cancellation policy</li>
+      <li>First lesson backed by a Good Fit Guarantee</li>
+    </ul>
+    <a href="#contact" class="btn-gold">Book Your First Session</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get In Touch</p>
+  <h2 class="section-title">Ready to Move<br>Your Research Forward?</h2>
+  <p class="section-intro">Reach out to schedule your first session. I typically respond within 24 hours.</p>
+  <div class="contact-inner">
+    <div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">✉</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:tutorjeremy44@gmail.com">tutorjeremy44@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📅</div>
+          <div>
+            <div class="contact-item-label">Availability</div>
+            <div class="contact-item-value">Mon – Sun, 9:00 AM – 7:00 PM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💰</div>
+          <div>
+            <div class="contact-item-label">Rate</div>
+            <div class="contact-item-value">$50 / hour · Good Fit Guarantee</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🎓</div>
+          <div>
+            <div class="contact-item-label">Specialization</div>
+            <div class="contact-item-value">Master's & PhD Students</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <p class="form-title">Send a Message</p>
+      <div id="successMsg" class="success-msg">
+        ✓ Your message has been sent! Jeremy will get back to you within 24 hours.
+      </div>
+      <form id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Jane" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Doe" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@university.edu" required>
+        </div>
+        <div class="form-group">
+          <label for="subject">Area of Help</label>
+          <select id="subject">
+            <option value="">Select a topic…</option>
+            <option>Research Design & Methodology</option>
+            <option>Statistical Analysis (R / Python / SPSS)</option>
+            <option>Qualitative Research / NVivo</option>
+            <option>Thesis / Dissertation Support</option>
+            <option>Academic Writing</option>
+            <option>Business Analytics</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" placeholder="Tell me a bit about your project, where you're stuck, and when you'd like to meet…" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+        <p class="form-note">Or email directly: <a href="mailto:tutorjeremy44@gmail.com" style="color:var(--gold)">tutorjeremy44@gmail.com</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Jeremy M. · PhD, Johns Hopkins University · BSN, Duke University</p>
+  <p style="margin-top:0.4rem;">Questions? <a href="mailto:tutorjeremy44@gmail.com">tutorjeremy44@gmail.com</a></p>
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const fname = document.getElementById('fname').value;
+    const lname = document.getElementById('lname').value;
+    const email = document.getElementById('email').value;
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value;
+
+    const body = encodeURIComponent(
+      `Hi Jeremy,\n\nMy name is ${fname} ${lname}.\n\nArea of help: ${subject || 'Not specified'}\n\nMessage:\n${message}\n\nBest,\n${fname}`
+    );
+    const subjectLine = encodeURIComponent(`Tutoring Inquiry${subject ? ' – ' + subject : ''} from ${fname} ${lname}`);
+    const mailtoLink = `mailto:tutorjeremy44@gmail.com?subject=${subjectLine}&body=${body}`;
+
+    window.location.href = mailtoLink;
+
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  });
+
+  // Scroll-reveal for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.tool-card, .service-card, .edu-item, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, border-color 0.25s, box-shadow 0.25s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
